@@ -3,132 +3,153 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Конференция «Цифровая энергетика 2026» — средний уровень</title>
+    <title>Панель управления производственной линией — CSS Grid</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="conf">
+    <div class="line">
         <!-- 1. Шапка -->
-        <header class="conf__header">
-            <h1 class="conf__title">Цифровая энергетика 2026</h1>
-            <nav class="conf-nav">
-                <a class="conf-nav__link" href="#schedule">Расписание</a>
-                <a class="conf-nav__link" href="#speakers">Спикеры</a>
-                <a class="conf-nav__link" href="#partners">Партнёры</a>
-                <a class="conf-nav__link" href="#register">Регистрация</a>
-            </nav>
+        <header class="line__header">
+            <h1 class="line__title">Линия сборки Л-12 · Панель оператора</h1>
+            <div class="line-status">
+                <span class="line-status__badge line-status__badge--ok">Работает</span>
+                <span class="line-status__shift">Смена: дневная</span>
+            </div>
         </header>
 
-        <!-- 2. Боковая навигация по дням -->
-        <aside class="conf__sidebar">
-            <h2 class="conf__sidebar-title">Дни конференции</h2>
-            <nav class="day-nav">
-                <a class="day-nav__link day-nav__link--active" href="#day1">День 1</a>
-                <a class="day-nav__link" href="#day2">День 2</a>
-                <a class="day-nav__link" href="#day3">День 3</a>
-            </nav>
-        </aside>
+        <!-- 2. Навигация по этапам -->
+        <nav class="line__nav">
+            <a class="line-nav__link line-nav__link--active" href="#stages">Этапы</a>
+            <a class="line-nav__link" href="#sensors">Датчики</a>
+            <a class="line-nav__link" href="#defects">Брак</a>
+            <a class="line-nav__link" href="#log">Журнал</a>
+        </nav>
 
-        <!-- 3. Расписание по дням (Grid с dense) -->
-        <main class="conf__schedule" id="schedule">
-            <h2 class="conf__section-title">Расписание</h2>
-            <section class="schedule-grid">
-                <article class="schedule-item schedule-item--wide" id="day1">
-                    <h3 class="schedule-item__title">День 1 · Пленарное заседание</h3>
-                    <p class="schedule-item__desc">Открытие, ключевые доклады, обзор отрасли.</p>
+        <!-- 3. Этапы линии (виджеты-кирпичи) -->
+        <main class="line__stages" id="stages">
+            <h2 class="line__section-title">Этапы производственной линии</h2>
+            <section class="stages-grid">
+                <article class="stage-card stage-card--wide">
+                    <h3 class="stage-card__name">Этап 1 · Подготовка сырья</h3>
+                    <p class="stage-card__meta">Статус: норма · Загрузка 87%</p>
                 </article>
-
-                <article class="schedule-item">
-                    <h3 class="schedule-item__title">SCADA и телеметрия</h3>
-                    <p class="schedule-item__desc">Секция 2.1 · 10:00</p>
+                <article class="stage-card">
+                    <h3 class="stage-card__name">Этап 2 · Штамповка</h3>
+                    <p class="stage-card__meta">Статус: норма</p>
                 </article>
-
-                <article class="schedule-item schedule-item--tall" id="day2">
-                    <h3 class="schedule-item__title">День 2 · Секции</h3>
-                    <p class="schedule-item__desc">Параллельные треки, воркшопы, круглые столы.</p>
+                <article class="stage-card stage-card--tall">
+                    <h3 class="stage-card__name">Этап 3 · Сварка</h3>
+                    <p class="stage-card__meta">Статус: внимание · t = 78 °C</p>
                 </article>
-
-                <article class="schedule-item">
-                    <h3 class="schedule-item__title">Кибербезопасность АСУ ТП</h3>
-                    <p class="schedule-item__desc">Секция 2.2 · 13:00</p>
+                <article class="stage-card">
+                    <h3 class="stage-card__name">Этап 4 · Покраска</h3>
+                    <p class="stage-card__meta">Статус: норма</p>
                 </article>
-
-                <article class="schedule-item">
-                    <h3 class="schedule-item__title">Цифровые двойники</h3>
-                    <p class="schedule-item__desc">Секция 2.3 · 15:00</p>
+                <article class="stage-card stage-card--wide">
+                    <h3 class="stage-card__name">Этап 5 · Контроль качества</h3>
+                    <p class="stage-card__meta">Статус: норма · Брак 1.2%</p>
                 </article>
-
-                <article class="schedule-item schedule-item--wide" id="day3">
-                    <h3 class="schedule-item__title">День 3 · Воркшопы</h3>
-                    <p class="schedule-item__desc">Практикумы, разбор кейсов, закрытие.</p>
+                <article class="stage-card">
+                    <h3 class="stage-card__name">Этап 6 · Упаковка</h3>
+                    <p class="stage-card__meta">Статус: норма</p>
                 </article>
             </section>
         </main>
 
-        <!-- 4. Спикеры -->
-        <section class="conf__speakers" id="speakers">
-            <h2 class="conf__section-title">Спикеры</h2>
-            <div class="speakers-grid">
-                <article class="speaker-card">
-                    <div class="speaker-card__avatar">ИИ</div>
-                    <h3 class="speaker-card__name">Иванов И. И.</h3>
-                    <p class="speaker-card__role">Профессор, д.т.н.</p>
+        <!-- 4. Датчики -->
+        <section class="line__sensors" id="sensors">
+            <h2 class="line__section-title">Датчики</h2>
+            <div class="sensors-grid">
+                <article class="sensor-card sensor-card--ok">
+                    <h3 class="sensor-card__name">T-01</h3>
+                    <p class="sensor-card__value">+21.4 °C</p>
                 </article>
-                <article class="speaker-card">
-                    <div class="speaker-card__avatar">ПА</div>
-                    <h3 class="speaker-card__name">Петрова А. С.</h3>
-                    <p class="speaker-card__role">Руководитель АСУ ТП</p>
+                <article class="sensor-card sensor-card--ok">
+                    <h3 class="sensor-card__name">T-02</h3>
+                    <p class="sensor-card__value">+23.0 °C</p>
                 </article>
-                <article class="speaker-card">
-                    <div class="speaker-card__avatar">СП</div>
-                    <h3 class="speaker-card__name">Сидоров П. В.</h3>
-                    <p class="speaker-card__role">Архитектор подстанций</p>
+                <article class="sensor-card sensor-card--alarm">
+                    <h3 class="sensor-card__name">T-03</h3>
+                    <p class="sensor-card__value">+78.7 °C</p>
                 </article>
-                <article class="speaker-card">
-                    <div class="speaker-card__avatar">КЕ</div>
-                    <h3 class="speaker-card__name">Кузнецова Е. М.</h3>
-                    <p class="speaker-card__role">Кибербезопасность</p>
+                <article class="sensor-card sensor-card--ok">
+                    <h3 class="sensor-card__name">P-01</h3>
+                    <p class="sensor-card__value">4.2 бар</p>
+                </article>
+                <article class="sensor-card sensor-card--ok">
+                    <h3 class="sensor-card__name">V-01</h3>
+                    <p class="sensor-card__value">1.8 м/с</p>
                 </article>
             </div>
         </section>
 
-        <!-- 5. Партнёры -->
-        <section class="conf__partners" id="partners">
-            <h2 class="conf__section-title">Партнёры</h2>
-            <div class="partners-grid">
-                <div class="partner-badge">Россети</div>
-                <div class="partner-badge">Росатом</div>
-                <div class="partner-badge">СКБ Контур</div>
-                <div class="partner-badge">Технопарк</div>
-                <div class="partner-badge">Энергоцентр</div>
+        <!-- 5. Брак -->
+        <section class="line__defects" id="defects">
+            <h2 class="line__section-title">Брак</h2>
+            <div class="defects-grid">
+                <article class="defect-card">
+                    <h3 class="defect-card__type">Царапины</h3>
+                    <p class="defect-card__count">12 шт.</p>
+                </article>
+                <article class="defect-card">
+                    <h3 class="defect-card__type">Сколы</h3>
+                    <p class="defect-card__count">4 шт.</p>
+                </article>
+                <article class="defect-card">
+                    <h3 class="defect-card__type">Деформация</h3>
+                    <p class="defect-card__count">2 шт.</p>
+                </article>
             </div>
         </section>
 
-        <!-- 6. Регистрация -->
-        <section class="conf__registration" id="register">
-            <h2 class="conf__section-title">Регистрация</h2>
-            <div class="registration-bar">
-                <p class="registration-bar__info">Осталось мест: 42 из 300</p>
-                <a class="registration-bar__btn" href="#register">Зарегистрироваться</a>
+        <!-- 6. Панель управления -->
+        <aside class="line__control">
+            <h2 class="line__section-title">Управление</h2>
+            <div class="control-panel">
+                <button class="control-panel__btn control-panel__btn--start">Пуск</button>
+                <button class="control-panel__btn control-panel__btn--stop">Стоп</button>
+                <button class="control-panel__btn control-panel__btn--reset">Сброс</button>
             </div>
-        </section>
-
-        <!-- 7. Информационная панель -->
-        <aside class="conf__info">
-            <h2 class="conf__section-title">Информация</h2>
-            <dl class="info-list">
-                <dt class="info-list__term">Даты</dt>
-                <dd class="info-list__desc">12–14 ноября 2026</dd>
-                <dt class="info-list__term">Место</dt>
-                <dd class="info-list__desc">Сколково, Технопарк</dd>
-                <dt class="info-list__term">Формат</dt>
-                <dd class="info-list__desc">Офлайн + онлайн-трансляция</dd>
-            </dl>
         </aside>
 
-        <!-- 8. Подвал -->
-        <footer class="conf__footer">
-            <p class="conf__footer-text">© 2026 Цифровая энергетика. Оргкомитет: org@conf-energy.ru</p>
+        <!-- 7. Журнал событий -->
+        <section class="line__log" id="log">
+            <h2 class="line__section-title">Журнал событий</h2>
+            <ul class="log-list">
+                <li class="log-list__item">10:42 — Датчик T-03: превышение температуры</li>
+                <li class="log-list__item">10:40 — Этап 5: брак 1.2%</li>
+                <li class="log-list__item">10:35 — Линия запущена</li>
+            </ul>
+        </section>
+
+        <!-- 8. Телеметрия -->
+        <section class="line__telemetry">
+            <h2 class="line__section-title">Телеметрия</h2>
+            <div class="telemetry-bar">
+                <div class="telemetry-bar__segment">T-01</div>
+                <div class="telemetry-bar__segment telemetry-bar__segment--alarm">T-03</div>
+                <div class="telemetry-bar__segment">P-01</div>
+            </div>
+        </section>
+
+        <!-- 9. Ключевые показатели -->
+        <section class="line__kpi">
+            <h2 class="line__section-title">KPI</h2>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-card__value">98.8%</span>
+                    <span class="kpi-card__label">Годность</span>
+                </div>
+                <div class="kpi-card">
+                    <span class="kpi-card__value">1.2%</span>
+                    <span class="kpi-card__label">Брак</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. Подвал -->
+        <footer class="line__footer">
+            <p class="line__footer-text">Смена: 22.11.2026 · Оператор: Иванов И. И.</p>
         </footer>
     </div>
 </body>
