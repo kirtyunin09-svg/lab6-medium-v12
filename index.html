@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Конференция «Цифровая энергетика 2026» — средний уровень</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="conf">
+        <!-- 1. Шапка -->
+        <header class="conf__header">
+            <h1 class="conf__title">Цифровая энергетика 2026</h1>
+            <nav class="conf-nav">
+                <a class="conf-nav__link" href="#schedule">Расписание</a>
+                <a class="conf-nav__link" href="#speakers">Спикеры</a>
+                <a class="conf-nav__link" href="#partners">Партнёры</a>
+                <a class="conf-nav__link" href="#register">Регистрация</a>
+            </nav>
+        </header>
+
+        <!-- 2. Боковая навигация по дням -->
+        <aside class="conf__sidebar">
+            <h2 class="conf__sidebar-title">Дни конференции</h2>
+            <nav class="day-nav">
+                <a class="day-nav__link day-nav__link--active" href="#day1">День 1</a>
+                <a class="day-nav__link" href="#day2">День 2</a>
+                <a class="day-nav__link" href="#day3">День 3</a>
+            </nav>
+        </aside>
+
+        <!-- 3. Расписание по дням (Grid с dense) -->
+        <main class="conf__schedule" id="schedule">
+            <h2 class="conf__section-title">Расписание</h2>
+            <section class="schedule-grid">
+                <article class="schedule-item schedule-item--wide" id="day1">
+                    <h3 class="schedule-item__title">День 1 · Пленарное заседание</h3>
+                    <p class="schedule-item__desc">Открытие, ключевые доклады, обзор отрасли.</p>
+                </article>
+
+                <article class="schedule-item">
+                    <h3 class="schedule-item__title">SCADA и телеметрия</h3>
+                    <p class="schedule-item__desc">Секция 2.1 · 10:00</p>
+                </article>
+
+                <article class="schedule-item schedule-item--tall" id="day2">
+                    <h3 class="schedule-item__title">День 2 · Секции</h3>
+                    <p class="schedule-item__desc">Параллельные треки, воркшопы, круглые столы.</p>
+                </article>
+
+                <article class="schedule-item">
+                    <h3 class="schedule-item__title">Кибербезопасность АСУ ТП</h3>
+                    <p class="schedule-item__desc">Секция 2.2 · 13:00</p>
+                </article>
+
+                <article class="schedule-item">
+                    <h3 class="schedule-item__title">Цифровые двойники</h3>
+                    <p class="schedule-item__desc">Секция 2.3 · 15:00</p>
+                </article>
+
+                <article class="schedule-item schedule-item--wide" id="day3">
+                    <h3 class="schedule-item__title">День 3 · Воркшопы</h3>
+                    <p class="schedule-item__desc">Практикумы, разбор кейсов, закрытие.</p>
+                </article>
+            </section>
+        </main>
+
+        <!-- 4. Спикеры -->
+        <section class="conf__speakers" id="speakers">
+            <h2 class="conf__section-title">Спикеры</h2>
+            <div class="speakers-grid">
+                <article class="speaker-card">
+                    <div class="speaker-card__avatar">ИИ</div>
+                    <h3 class="speaker-card__name">Иванов И. И.</h3>
+                    <p class="speaker-card__role">Профессор, д.т.н.</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="speaker-card__avatar">ПА</div>
+                    <h3 class="speaker-card__name">Петрова А. С.</h3>
+                    <p class="speaker-card__role">Руководитель АСУ ТП</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="speaker-card__avatar">СП</div>
+                    <h3 class="speaker-card__name">Сидоров П. В.</h3>
+                    <p class="speaker-card__role">Архитектор подстанций</p>
+                </article>
+                <article class="speaker-card">
+                    <div class="speaker-card__avatar">КЕ</div>
+                    <h3 class="speaker-card__name">Кузнецова Е. М.</h3>
+                    <p class="speaker-card__role">Кибербезопасность</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- 5. Партнёры -->
+        <section class="conf__partners" id="partners">
+            <h2 class="conf__section-title">Партнёры</h2>
+            <div class="partners-grid">
+                <div class="partner-badge">Россети</div>
+                <div class="partner-badge">Росатом</div>
+                <div class="partner-badge">СКБ Контур</div>
+                <div class="partner-badge">Технопарк</div>
+                <div class="partner-badge">Энергоцентр</div>
+            </div>
+        </section>
+
+        <!-- 6. Регистрация -->
+        <section class="conf__registration" id="register">
+            <h2 class="conf__section-title">Регистрация</h2>
+            <div class="registration-bar">
+                <p class="registration-bar__info">Осталось мест: 42 из 300</p>
+                <a class="registration-bar__btn" href="#register">Зарегистрироваться</a>
+            </div>
+        </section>
+
+        <!-- 7. Информационная панель -->
+        <aside class="conf__info">
+            <h2 class="conf__section-title">Информация</h2>
+            <dl class="info-list">
+                <dt class="info-list__term">Даты</dt>
+                <dd class="info-list__desc">12–14 ноября 2026</dd>
+                <dt class="info-list__term">Место</dt>
+                <dd class="info-list__desc">Сколково, Технопарк</dd>
+                <dt class="info-list__term">Формат</dt>
+                <dd class="info-list__desc">Офлайн + онлайн-трансляция</dd>
+            </dl>
+        </aside>
+
+        <!-- 8. Подвал -->
+        <footer class="conf__footer">
+            <p class="conf__footer-text">© 2026 Цифровая энергетика. Оргкомитет: org@conf-energy.ru</p>
+        </footer>
+    </div>
+</body>
+</html>
