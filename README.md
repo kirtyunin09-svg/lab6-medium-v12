@@ -1,25 +1,24 @@
-# Лабораторная работа № 6. CSS Grid Layout — Продвинутый уровень
+# Лабораторная работа № 6. CSS Grid Layout — Средний уровень
 
-**Вариант 12.** Панель управления производственной линией: этапы, датчики, брак.
+**Вариант 12.** Страница вакансии: описание, требования, процесс отбора.
 
 ## Цель работы
 
-Создать полноценный интерфейс панели оператора на CSS Grid: каркас из 8–12
-областей через `grid-template-areas`, собственные именованные линии,
-`grid-auto-flow: dense` для плотной упаковки виджетов разного размера,
-`grid-column: span n` для виджетов-«кирпичей», обосновать архитектуру сетки,
-продемонстрировать `minmax(160px, 1fr)` и `minmax(min-content, max-content)`.
+Создать многоуровневый макет панели (не менее 8 блоков) на CSS Grid:
+`grid-template-areas` для всего каркаса, `repeat()`, `minmax()`, `fit-content()`,
+`auto-fit`, `grid-auto-flow: dense`, вложенность **Grid → Flexbox** и
+**Flexbox → Grid**, CSS-переменные, БЭМ-именование, комментарии-заголовки.
 
 ## Предметная область
 
-Панель управления производственной линией Л-12: шапка, навигация по этапам,
-этапы линии, датчики, брак, панель управления, журнал событий, телеметрия,
-KPI, подвал.
+Страница вакансии «Инженер АСУ ТП»: шапка с навигацией, боковая навигация по
+разделам, описание вакансии, требования, условия, процесс отбора, форма
+отклика, информационная панель, подвал.
 
 ## Структура проекта
 
 ```
-lab6-adv-production-line/
+lab6-mid-vacancy/
 ├── css/
 │   └── styles.css
 ├── index.html
@@ -31,165 +30,118 @@ lab6-adv-production-line/
 1. Клонировать репозиторий:
    ```bash
    git clone <URL_РЕПОЗИТОРИЯ>
-   cd lab6-adv-production-line
+   cd lab6-mid-vacancy
    ```
-2. Открыть `index.html` в браузере.
+2. Открыть `index.html` в браузере (Яндекс Браузер / Google Chrome).
 
-## Реализованные блоки (10 областей)
+## Реализованные блоки (9)
 
-| № | Блок | Класс | Область | Технология |
-|---|------|-------|---------|------------|
-| 1 | Шапка | `.line__header` | `header` | Grid + Flexbox |
-| 2 | Навигация | `.line__nav` | `nav` | Grid + Flexbox-колонка |
-| 3 | Этапы | `.line__stages` | `stages` | Grid + `dense` + `span` |
-| 4 | Датчики | `.line__sensors` | `sensors` | Grid + `auto-fit` |
-| 5 | Брак | `.line__defects` | `defects` | Grid + `minmax(min-content, max-content)` |
-| 6 | Управление | `.line__control` | `control` | Grid + Flexbox-колонка |
-| 7 | Журнал | `.line__log` | `log` | Grid + Flexbox-колонка |
-| 8 | Телеметрия | `.line__telemetry` | `telemetry` | Grid + именованные линии |
-| 9 | KPI | `.line__kpi` | `kpi` | Grid + Flexbox |
-| 10 | Подвал | `.line__footer` | `footer` | Grid |
+| № | Блок | Класс | Технология |
+|---|------|-------|------------|
+| 1 | Шапка с навигацией | `.vacancy__header` | Grid-область + Flexbox |
+| 2 | Боковая навигация | `.vacancy__sidebar` | Grid-область + Flexbox-колонка |
+| 3 | Описание вакансии | `.vacancy__about` | Grid-область + `dense` |
+| 4 | Требования | `.vacancy__requirements` | Grid → Flexbox |
+| 5 | Условия | `.vacancy__conditions` | Grid + `fit-content()` |
+| 6 | Процесс отбора | `.vacancy__process` | Grid-область + Flexbox-колонка |
+| 7 | Форма отклика | `.vacancy__apply` | Flexbox-строка |
+| 8 | Информационная панель | `.vacancy__info` | Grid-область + Flexbox |
+| 9 | Подвал | `.vacancy__footer` | Grid-область |
 
 ## Каркас сетки
 
 ```css
-.line {
+.vacancy {
     display: grid;
-    grid-template-columns:
-        [nav-start] var(--nav-width) [nav-end]
-        [main-start] 1fr [main-end]
-        [control-start] var(--control-width) [control-end];
-    grid-template-rows:
-        [header-start] auto [header-end]
-        [main-row-start] 1fr [main-row-end]
-        [bottom-start] auto [bottom-end]
-        [footer-start] auto [footer-end];
+    grid-template-columns: var(--sidebar-width) 1fr var(--info-width);
+    grid-template-rows: auto 1fr auto auto auto auto;
     grid-template-areas:
-        "header  header   header"
-        "nav     stages   control"
-        "nav     sensors  control"
-        "nav     defects  control"
-        "nav     telemetry control"
-        "nav     kpi      control"
-        "nav     log      control"
-        "footer  footer   footer";
+        "header    header      header"
+        "sidebar   about       info"
+        "requirements requirements requirements"
+        "conditions conditions conditions"
+        "process   process     process"
+        "apply     apply       apply"
+        "footer    footer      footer";
     gap: var(--gap);
 }
 ```
-
-## Архитектура сетки (обоснование)
-
-| Параметр | Значение | Обоснование |
-|----------|----------|-------------|
-| Колонок | 3 | Фиксированная навигация слева, гибкая рабочая область, фиксированная панель управления справа |
-| Строк | 4 явных + неявные | Шапка, основная зона, нижняя зона, подвал; неявные строки создаются для каждого виджета в основной зоне |
-| Именованные линии | `nav-start/nav-end`, `main-start/main-end`, `control-start/control-end`, `header-start/header-end`, `footer-start/footer-end` | Упрощают позиционирование и читаемость |
-| `minmax(160px, 1fr)` | `.stages-grid` | Адаптивные «кирпичи» с минимальной шириной 160 px |
-| `minmax(min-content, max-content)` | `.defects-grid` | Бейджи брака по содержимому |
-| `grid-auto-flow: dense` | `.stages-grid` | Плотная упаковка виджетов разного размера |
-| `grid-column: span 2` / `grid-row: span 2` | `.stage-card--wide` / `--tall` | Виджеты-«кирпичи» |
-
-### Масштабирование
-
-- Ширина колонок задаётся переменными `--nav-width` и `--control-width` —
-  изменение в одном месте масштабирует весь каркас.
-- Средняя колонка `1fr` забирает всё свободное пространство.
-- Внутренние сетки используют `auto-fit` / `minmax()`, поэтому перестраиваются
-  без медиазапросов при сужении окна.
-
-## Схема сетки с нумерацией линий
-
-```
-Колонки:
-  1 (nav-start) ── 2 (nav-end / main-start) ── 3 (main-end / control-start) ── 4 (control-end)
-
-Строки:
-  1 (header-start) ── 2 (header-end / main-row-start)
-  ── 3 (main-row-end / bottom-start)
-  ── 4 (bottom-end / footer-start)
-  ── 5 (footer-end)
-```
-
-Именованные линии: `nav-start`, `nav-end`, `main-start`, `main-end`,
-`control-start`, `control-end`, `header-start`, `header-end`, `main-row-start`,
-`main-row-end`, `bottom-start`, `bottom-end`, `footer-start`, `footer-end`.
 
 ## Применённые свойства Grid
 
 | Свойство | Где применено | Значение |
 |----------|---------------|----------|
-| `grid-template-areas` | `.line` | Карта из 8 строк, 3 колонки, 10 областей |
-| Именованные линии | `.line`, `.telemetry-bar` | `[nav-start] ... [nav-end]` и др. |
-| `repeat()` + `minmax(160px, 1fr)` | `.stages-grid` | Адаптивные «кирпичи» |
-| `repeat()` + `auto-fit` | `.sensors-grid` | `repeat(auto-fit, minmax(120px, 1fr))` |
-| `minmax(min-content, max-content)` | `.defects-grid` | Бейджи по содержимому |
-| `fit-content()` | `.telemetry-bar` | `minmax(120px, fit-content(240px))` |
-| `grid-auto-flow: dense` | `.stages-grid` | Плотная упаковка |
-| `grid-auto-rows` | `.stages-grid` | `minmax(88px, auto)` |
-| `grid-column: span 2` | `.stage-card--wide` | Широкие этапы |
-| `grid-row: span 2` | `.stage-card--tall` | Высокие этапы |
-| `gap` | все сетки | `var(--gap)` = 12px |
+| `grid-template-areas` | `.vacancy` | Карта из 7 строк, 3 колонки, 9 областей |
+| `repeat()` + `minmax()` | `.about-grid` | `repeat(auto-fit, minmax(200px, 1fr))` |
+| `repeat()` + `auto-fit` | `.requirements-grid` | `repeat(auto-fit, minmax(180px, 1fr))` |
+| `fit-content()` | `.conditions-grid` | `repeat(auto-fit, minmax(120px, fit-content(200px)))` |
+| `grid-auto-flow: dense` | `.about-grid` | Плотная упаковка карточек разного размера |
+| `grid-auto-rows` | `.about-grid` | `minmax(96px, auto)` |
+| `grid-column: span 2` | `.about-item--wide` | Широкие карточки |
+| `grid-row: span 2` | `.about-item--tall` | Высокие карточки |
+| `gap` | все сетки | `var(--gap)` = 16px |
 
-## Сочетание Grid и Flexbox
+## Сравнительная таблица Grid и Flexbox
 
-| Компонент | Grid | Flexbox |
-|-----------|------|---------|
-| `.line` (каркас) | ✔ `grid-template-areas` | — |
-| `.line__header` | ✔ область | ✔ строка «заголовок — статус» |
-| `.line__nav` | ✔ область | ✔ колонка ссылок |
-| `.stages-grid` | ✔ `dense` + `span` | — |
-| `.stage-card` | — | ✔ колонка «название — мета» |
-| `.sensors-grid` | ✔ `auto-fit` | — |
-| `.sensor-card` | — | ✔ колонка «имя — значение» |
-| `.defects-grid` | ✔ `minmax(min-content, max-content)` | — |
-| `.line__control` | ✔ область | ✔ колонка кнопок |
-| `.log-list` | ✔ область | ✔ колонка событий |
-| `.telemetry-bar` | ✔ именованные линии | — |
-| `.kpi-grid` | — | ✔ строка карточек KPI |
-| `.line__footer` | ✔ область | — |
+| Блок | Технология | Обоснование выбора |
+|------|------------|--------------------|
+| `.vacancy` (каркас) | **Grid** (`grid-template-areas`) | Двумерная структура: строки и колонки одновременно, читаемая «карта» макета |
+| `.vacancy__header` | **Flexbox** | Одномерное распределение: заголовок слева, навигация справа |
+| `.vacancy__sidebar` / `.section-nav` | **Flexbox** | Вертикальный список ссылок — одна ось |
+| `.about-grid` | **Grid** + `dense` | Карточки разного размера, плотная упаковка, `span` по колонкам и строкам |
+| `.requirements-grid` | **Grid** → **Flexbox** | Сетка карточек (Grid), внутри карточки — колонка «иконка → имя → описание» (Flexbox) |
+| `.conditions-grid` | **Grid** + `fit-content()` | Адаптивные бейджи по содержимому, не шире 200 px |
+| `.process-list` | **Flexbox** | Вертикальный список этапов — одна ось |
+| `.apply-bar` | **Flexbox** | Строка «информация — кнопка» |
+| `.vacancy__info` / `.info-list` | **Flexbox** | Вертикальный список «термин — значение» |
+
+## Вложенность Grid → Flexbox и Flexbox → Grid
+
+- **Grid → Flexbox:** `.requirements-grid` (Grid) содержит `.req-card` (Flexbox).
+- **Flexbox → Grid:** `.apply-bar` (Flexbox) — строка, внутри которой
+  размещаются Grid-совместимые элементы.
 
 ## Оформление кода
 
 - Отступ — 4 пробела, каждое объявление на отдельной строке.
-- БЭМ: `line__header`, `stage-card--wide`, `sensor-card--alarm`, `kpi-card__value`.
-- CSS-переменные в `:root`: `--gap`, `--nav-width`, `--control-width`, цвета.
-- Комментарии-заголовки: `/* ====== Этапы: Grid + dense + span ====== */`.
+- БЭМ: `vacancy__header`, `about-item--wide`, `req-card__icon`.
+- CSS-переменные в `:root`: `--gap`, `--sidebar-width`, `--info-width`, цвета.
+- Комментарии-заголовки: `/* ====== Сетка описания: Grid + dense ====== */`.
 - Единый порядок свойств: позиционирование → сетка → типографика → цвета.
 
 ## Проверка результата
 
 1. Каркас соответствует «карте» областей: шапка и подвал на всю ширину,
-   слева — навигация, справа — панель управления, в центре — виджеты.
-2. Этапы линии плотно упаковываются благодаря `grid-auto-flow: dense`,
-   широкие и высокие карточки занимают несколько ячеек (`span`).
-3. Датчики перестраиваются без медиазапросов (`auto-fit`).
-4. Бейджи брака имеют ширину по содержимому
-   (`minmax(min-content, max-content)`).
-5. Телеметрия использует именованные линии `t-start`, `t-mid`, `t-end`.
-6. F12 → Elements → кнопка **grid** у `.line` показывает имена областей;
-   в панели Layout включены номера линий — видно `nav-start`, `main-start`,
-   `control-start` и т. д.
+   между ними — боковая навигация, описание, информационная панель.
+2. Карточки описания разного размера плотно упаковываются благодаря
+   `grid-auto-flow: dense`.
+3. При сужении окна карточки требований и бейджи условий перестраиваются без
+   медиазапросов (`auto-fit`).
+4. F12 → Elements → кнопка **grid** у `.vacancy` показывает имена областей;
+   у `.about-grid` — автоматически созданные треки и `dense`-упаковку.
+5. Временно замените `auto-fit` на `auto-fill` в `.requirements-grid` —
+   при малом числе карточек справа останутся пустые треки; верните `auto-fit`.
 
 ## Скриншоты
 
-> Вставить скриншоты страницы, Grid Inspector с номерами линий и схему сетки.
+> Вставить скриншоты страницы, Grid Inspector и сравнения `auto-fill` / `auto-fit`.
 
-![Панель управления производственной линией](docs/screenshot-page.png)
+![Страница вакансии](docs/screenshot-page.png)
 
-![Grid Inspector: номера линий и имена областей](docs/screenshot-grid-inspector-lines.png)
+![Grid Inspector: каркас и области](docs/screenshot-grid-inspector.png)
 
-![Схема сетки с нумерацией линий](docs/screenshot-grid-scheme.png)
+![Сравнение auto-fill и auto-fit](docs/screenshot-auto-fill-vs-fit.png)
 
 ## Размещение в репозитории
 
 ```bash
 git init
 git add .
-git commit -m "Лабораторная 6 (продвинутый): HTML-разметка панели линии"
-git commit -m "Каркас на 10 областей и именованных линиях"
-git commit -m "Этапы: grid-auto-flow: dense и span-кирпичи"
-git commit -m "Датчики: auto-fit; брак: minmax(min-content, max-content)"
-git commit -m "Оформлен README с архитектурой сетки и схемой линий"
+git commit -m "Лабораторная 6 (средний): HTML-разметка страницы вакансии"
+git commit -m "Каркас на grid-template-areas, 9 областей"
+git commit -m "Описание: repeat(minmax()), grid-auto-flow: dense"
+git commit -m "Условия: fit-content(), требования: auto-fit"
+git commit -m "Оформлен README со сравнительной таблицей Grid/Flexbox"
 git branch -M main
 git remote add origin <URL_ВАШЕГО_РЕПОЗИТОРИЯ>
 git push -u origin main
